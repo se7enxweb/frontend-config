@@ -13,6 +13,17 @@ this package turns them into configurations.
 - a file `tsconfig.ibexa.json` in the root folder of the project
 - a built Symfony cache (`php bin/console cache:clear`)
 
+## Installation
+
+Write this line into `devDependencies` of the `package.json` of the project, then run `yarn install` or `npm install`:
+
+```json
+"@ibexa/frontend-config": "https://github.com/se7enxweb/frontend-config#6.x"
+```
+
+In an older installation, change this one line in `package.json` and run the installation again; nothing else has to be
+changed.
+
 Always run Encore from the root folder of the project. All paths are relative to it.
 
 ## Building
