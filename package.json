@@ -1,0 +1,49 @@
+{
+    "name": "@ibexa/frontend-config",
+    "version": "6.0.1",
+    "description": "Webpack Encore configurations for the Exponential Platform administration interface",
+    "license": "GPL-2.0-or-later",
+    "author": "7x <info@se7enx.com>",
+    "homepage": "https://github.com/se7enxweb/frontend-config",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/se7enxweb/frontend-config.git"
+    },
+    "type": "commonjs",
+    "engines": {
+        "node": "^18.12.0 || ^20.0.0 || >=22.0"
+    },
+    "exports": {
+        "./package.json": "./package.json",
+        "./helpers/*": "./helpers/*.js",
+        "./helpers/*.js": "./helpers/*.js",
+        "./webpack-config/*": "./webpack-config/*.js",
+        "./webpack-config/*.js": "./webpack-config/*.js",
+        "./ibexa.webpack.*": "./ibexa.webpack.*.js",
+        "./ibexa.webpack.*.js": "./ibexa.webpack.*.js"
+    },
+    "files": [
+        "helpers",
+        "lib",
+        "webpack-config",
+        "ibexa.webpack.*.js"
+    ],
+    "scripts": {
+        "test": "node --test --test-concurrency=1 tests/*.test.js"
+    },
+    "peerDependencies": {
+        "@symfony/webpack-encore": "^5.1"
+    },
+    "devDependencies": {
+        "@babel/core": "^7.26.0",
+        "@babel/preset-env": "^7.26.0",
+        "@babel/preset-react": "^7.26.0",
+        "@symfony/webpack-encore": "^5.1.0",
+        "sass": "^1.77.6",
+        "sass-loader": "^16.0.8",
+        "ts-loader": "^9.5.1",
+        "typescript": "^5.6.3",
+        "webpack": ">=5.99.7 <5.112.0",
+        "webpack-cli": "^6.0.1"
+    }
+}
