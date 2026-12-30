@@ -18,6 +18,7 @@ env:
     COMPOSER_PROCESS_TIMEOUT: 1800
     APP_ENV: prod
     APP_DEBUG: 0
+    APP_SECRET: only-for-this-test
     DATABASE_URL: sqlite:///%kernel.project_dir%/var/data.db
     IBEXA_ENCORE_MINIMIZER_PARALLEL: 2
 
@@ -81,6 +82,8 @@ jobs:
 
             - name: Build
               run: |
+                  # The first installation can skip this step
+                  php bin/console assets:install --symlink --relative public
                   php bin/console bazinga:js-translation:dump public/assets --merge-domains
                   ${{ matrix.command }}
 

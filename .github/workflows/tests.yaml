@@ -20,7 +20,7 @@ jobs:
             fail-fast: false
             matrix:
                 include:
-                    - { node: '18', encore: '5.1.0' }
+                    - { node: '18', encore: '5.1.0', cli: '5.1.4' }
                     - { node: '20', encore: '5.3.1' }
                     - { node: '22', encore: '5.3.1' }
                     - { node: '24', encore: '5.3.1' }
@@ -40,8 +40,8 @@ jobs:
 
             - name: Use Encore ${{ matrix.encore }}
               run: |
-                  npm install --no-save --ignore-scripts @symfony/webpack-encore@${{ matrix.encore }}
-                  npm ls @symfony/webpack-encore webpack css-loader css-minimizer-webpack-plugin
+                  npm install --no-save --ignore-scripts @symfony/webpack-encore@${{ matrix.encore }} webpack-cli@${{ matrix.cli || '6.0.1' }}
+                  test "$(node -p "require('@symfony/webpack-encore/package.json').version")" = ${{ matrix.encore }}
 
             - name: Run tests
               run: npm test
