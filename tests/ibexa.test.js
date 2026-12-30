@@ -116,9 +116,10 @@ test('an alias of the project wins over that of a bundle', () => {
     createProject({ 'setup.js': "module.exports = (Encore) => Encore.addAliases({ '@admin': '/bundle', '@other': '/other' });" }, {
         'ibexa.config.setup.js': ['setup.js'],
     });
-    Encore.addEntry('main', './main.js');
 
-    const { resolve } = load('webpack-config/ibexa')((encore) => encore.addAliases({ '@admin': '/project' }));
+    const { resolve } = load('webpack-config/ibexa')((encore) =>
+        encore.addEntry('main', './main.js').addAliases({ '@admin': '/project' }),
+    );
 
     assert.deepEqual(resolve.alias, { '@admin': '/project', '@other': '/other' });
 });
