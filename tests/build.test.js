@@ -24,7 +24,7 @@ let root;
 beforeEach(() => {
     root = createProject(
         {
-            'tsconfig.ibexa.json': '{"compilerOptions": {"strict": true, "target": "es2022", "module": "esnext", "moduleResolution": "bundler", "jsx": "react"}}',
+            'tsconfig.json': '{"compilerOptions": {"strict": true, "target": "es2022", "module": "esnext", "moduleResolution": "bundler", "jsx": "react"}}',
             'unused.ts': 'const broken: number = "text";',
             'small.js': 'window.small = true;',
             'greeting.ts': 'export const greet = (name: string): string => `Hello ${name}`;',
@@ -49,14 +49,14 @@ beforeEach(() => {
     );
 });
 
-const build = (name, environment = {}) =>
+const build = (name, environment = {}, extension = '.js') =>
     execFileSync(
         process.execPath,
         [
             'node_modules/@symfony/webpack-encore/bin/encore.js',
             'production',
             '--config',
-            `./node_modules/@ibexa/frontend-config/ibexa.webpack.${name}.configs.js`,
+            `./node_modules/@ibexa/frontend-config/ibexa.webpack.${name}.configs${extension}`,
         ],
         { cwd: root, encoding: 'utf8', env: { ...process.env, ...environment } },
     );
@@ -89,7 +89,7 @@ test('the ibexa build', () => {
 });
 
 test('all builds in one run', () => {
-    build('all');
+    build('all', {}, '');
     assertIbexaBuild();
     ['internals', 'libs', 'richtext'].forEach((name) => assert.match(readBuild(name, `${name}-js`, 'js'), /small/));
     assert.deepEqual(

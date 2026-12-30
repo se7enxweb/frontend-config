@@ -1,5 +1,7 @@
 # Frontend configuration for Exponential Platform
 
+This is the branch for line 5 of the platform; line 6 uses the branch `6.x`.
+
 This package builds the webpack configurations of the Exponential Platform administration interface with
 [Webpack Encore](https://symfony.com/doc/current/frontend.html). The installed bundles name their scripts and style
 sheets in files of their own; the platform collects these files in `var/encore/` when the Symfony cache is built, and
@@ -7,10 +9,10 @@ this package turns them into configurations.
 
 ## Requirements
 
-- `@symfony/webpack-encore` 5.1 or later, and a version of Node that it supports
+- `@symfony/webpack-encore` 5.1 or later, or 6, and a version of Node that it supports
 - in the project: `sass`, `sass-loader`, `typescript`, `ts-loader`, `@babel/core`, `@babel/preset-env` and
   `@babel/preset-react`
-- a file `tsconfig.ibexa.json` in the root folder of the project; its `paths` must name the folders of the aliases that
+- a file `tsconfig.json` in the root folder of the project; its `paths` must name the folders of the aliases that
   TypeScript files import from, for example `@popperjs/core`
 - a built Symfony cache (`php bin/console cache:clear`)
 
@@ -19,7 +21,7 @@ this package turns them into configurations.
 Write this line into `devDependencies` of the `package.json` of the project, then run `yarn install` or `npm install`:
 
 ```json
-"@ibexa/frontend-config": "https://github.com/se7enxweb/frontend-config#6.x"
+"@ibexa/frontend-config": "https://github.com/se7enxweb/frontend-config#5.x"
 ```
 
 In an older installation, change this one line in `package.json` and run the installation again; nothing else has to be

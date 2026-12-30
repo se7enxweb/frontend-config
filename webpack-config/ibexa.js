@@ -26,7 +26,7 @@ const applyBaseSettings = (Encore) => {
         .addExternals(EXTERNALS)
         .enableSassLoader()
         .enableTypeScriptLoader((options) => {
-            options.configFile = path.resolve('tsconfig.ibexa.json');
+            options.configFile = path.resolve('tsconfig.json');
             options.onlyCompileBundledFiles = true;
         })
         .enableReactPreset((options) => {

@@ -42,6 +42,7 @@ let root;
 
 beforeEach(() => {
     global.calls = [];
+    delete process.env.NODE_ENV;
     Encore.clearRuntimeEnvironment();
     root = createProject(FILES, LISTS);
 });
@@ -80,14 +81,45 @@ test('setup, entries, modify and manager are called in this order', () => {
 
 test('NODE_ENV chooses the environment only if none is set', () => {
     process.env.NODE_ENV = 'production';
+    assert.equal(load('webpack-config/ibexa')().mode, 'production');
 
-    try {
-        assert.equal(load('webpack-config/ibexa')().mode, 'production');
-        Encore.configureRuntimeEnvironment('dev');
-        assert.equal(load('webpack-config/ibexa')().mode, 'development');
-    } finally {
-        delete process.env.NODE_ENV;
-    }
+    Encore.configureRuntimeEnvironment('dev');
+    assert.equal(load('webpack-config/ibexa')().mode, 'development');
+    assert.equal(process.env.NODE_ENV, 'production');
+});
+
+test('an empty NODE_ENV gets the environment of Encore', () => {
+    load('webpack-config/ibexa')();
+    assert.equal(process.env.NODE_ENV, 'development');
+
+    Encore.clearRuntimeEnvironment();
+    Encore.configureRuntimeEnvironment('production');
+    process.env.NODE_ENV = '';
+    load('webpack-config/ibexa')();
+    assert.equal(process.env.NODE_ENV, 'production');
+
+    process.env.NODE_ENV = 'test';
+    load('webpack-config/ibexa')();
+    assert.equal(process.env.NODE_ENV, 'test');
+});
+
+test('TypeScript reads tsconfig.json of the project', () => {
+    const config = load('webpack-config/ibexa')();
+    const { use } = config.module.rules.find(({ test: pattern }) => pattern?.test('file.ts'));
+    const { options } = use.find(({ loader }) => loader.includes('ts-loader'));
+
+    assert.equal(options.configFile, path.join(root, 'tsconfig.json'));
+    assert.equal(options.onlyCompileBundledFiles, true);
+});
+
+test('an alias of the project wins over that of a bundle', () => {
+    createProject({ 'setup.js': "module.exports = (Encore) => Encore.addAliases({ '@admin': '/bundle', '@other': '/other' });" }, {
+        'ibexa.config.setup.js': ['setup.js'],
+    });
+
+    const { resolve } = load('webpack-config/ibexa')((encore) => encore.addAliases({ '@admin': '/project' }));
+
+    assert.deepEqual(resolve.alias, { '@admin': '/project', '@other': '/other' });
 });
 
 test('the environment object of webpack is ignored', () => {

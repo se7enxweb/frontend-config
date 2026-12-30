@@ -1,6 +1,6 @@
 {
     "name": "@ibexa/frontend-config",
-    "version": "6.0.1",
+    "version": "5.0.3",
     "description": "Webpack Encore configurations for the Exponential Platform administration interface",
     "license": "GPL-2.0-or-later",
     "author": "7x <info@se7enx.com>",
@@ -32,7 +32,7 @@
         "test": "node --test --test-concurrency=1 tests/*.test.js"
     },
     "peerDependencies": {
-        "@symfony/webpack-encore": "^5.1"
+        "@symfony/webpack-encore": "^5.1 || ^6.0"
     },
     "devDependencies": {
         "@babel/core": "^7.26.0",

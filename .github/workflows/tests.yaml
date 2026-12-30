@@ -12,17 +12,20 @@ permissions:
 
 jobs:
     tests:
-        name: Tests (Node ${{ matrix.node }})
+        name: Node ${{ matrix.node }}, Encore ${{ matrix.encore }}
         runs-on: ubuntu-26.04
         timeout-minutes: 15
 
         strategy:
             fail-fast: false
             matrix:
-                node:
-                    - '20'
-                    - '22'
-                    - '24'
+                include:
+                    - { node: '18', encore: '5.1.0' }
+                    - { node: '20', encore: '5.3.1' }
+                    - { node: '22', encore: '5.3.1' }
+                    - { node: '24', encore: '5.3.1' }
+                    - { node: '22', encore: '6.0.0' }
+                    - { node: '24', encore: '6.0.0' }
 
         steps:
             - uses: actions/checkout@v7
@@ -34,6 +37,11 @@ jobs:
 
             - name: Install packages
               run: npm ci --ignore-scripts
+
+            - name: Use Encore ${{ matrix.encore }}
+              run: |
+                  npm install --no-save --ignore-scripts @symfony/webpack-encore@${{ matrix.encore }}
+                  npm ls @symfony/webpack-encore webpack css-loader css-minimizer-webpack-plugin
 
             - name: Run tests
               run: npm test

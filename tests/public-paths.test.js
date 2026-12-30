@@ -56,6 +56,7 @@ test('every file in the root gives the same as its module', () => {
         const expected = requireFromProject(`@ibexa/frontend-config/webpack-config/${name}`);
 
         assert.equal(require(path.join(PACKAGE_ROOT, `${file}.js`)), expected);
+        assert.equal(require(path.join(PACKAGE_ROOT, file)), expected);
         assert.equal(requireFromProject(`@ibexa/frontend-config/${file}.js`), expected);
         assert.equal(requireFromProject(`@ibexa/frontend-config/${file}`), expected);
     });
