@@ -10,7 +10,8 @@ this package turns them into configurations.
 - `@symfony/webpack-encore` 5.1 or later, and a version of Node that it supports
 - in the project: `sass`, `sass-loader`, `typescript`, `ts-loader`, `@babel/core`, `@babel/preset-env` and
   `@babel/preset-react`
-- a file `tsconfig.ibexa.json` in the root folder of the project
+- a file `tsconfig.ibexa.json` in the root folder of the project; its `paths` must name the folders of the aliases that
+  TypeScript files import from, for example `@popperjs/core`
 - a built Symfony cache (`php bin/console cache:clear`)
 
 ## Installation
